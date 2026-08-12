@@ -32,17 +32,17 @@ export default function BranchesPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       {/* Header */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-700 to-emerald-800 p-6 text-white shadow-cardHover sm:p-7">
+      <div className="relative overflow-hidden rounded-[10px] bg-black p-6 text-white sm:p-7">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
           <div className="absolute -bottom-16 left-1/4 h-48 w-48 rounded-full bg-black/10 blur-3xl" />
         </div>
         <div className="relative z-10 flex items-center gap-4">
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/30 backdrop-blur-sm">
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[10px] bg-white/15 ring-1 ring-white/30 backdrop-blur-sm">
             <MapPin size={28} aria-hidden="true" />
           </span>
           <div>
-            <h1 className="font-display text-2xl font-black sm:text-3xl">فروعنا</h1>
+            <h1 className="font-display text-2xl font-semibold sm:text-3xl">فروعنا</h1>
             <p className="mt-1 text-sm text-white/85">{BRANCHES.length} فروع في القاهرة والجيزة والإسكندرية · اختار الفرع لتشوف موقعه على الخريطة.</p>
           </div>
         </div>
@@ -57,14 +57,14 @@ export default function BranchesPage() {
               <button
                 key={br.name}
                 onClick={() => setActive(i)}
-                className={`w-full cursor-pointer rounded-2xl border p-4 text-start shadow-card transition-all duration-200 ${
-                  sel ? 'border-brand bg-brand-50 ring-2 ring-brand-100 dark:bg-brand-500/10 dark:ring-brand-500/20' : 'border-line bg-surface hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-cardHover'
+                className={`w-full cursor-pointer rounded-[10px] border p-4 text-start shadow-card transition-all duration-200 ${
+                  sel ? 'border-brand bg-brand-50 ring-2 ring-brand-100  ' : 'border-line bg-surface hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-soft'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-display text-base font-bold text-ink">{br.name}</h2>
                   {br.open24 && (
-                    <span className="rounded-full bg-trust-50 px-2 py-0.5 text-[10px] font-bold text-trust-700 dark:bg-trust-500/15 dark:text-trust-300">٢٤ ساعة</span>
+                    <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] font-bold text-neutral-700  ">٢٤ ساعة</span>
                   )}
                 </div>
                 <div className="mt-2 space-y-1 text-xs text-ink-soft">
@@ -78,7 +78,7 @@ export default function BranchesPage() {
 
         {/* Map + active branch */}
         <div className="space-y-4">
-          <div className="overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
+          <div className="overflow-hidden rounded-[10px] border border-line bg-surface shadow-card">
             <iframe
               key={active}
               title={`خريطة ${b.name}`}
@@ -89,7 +89,7 @@ export default function BranchesPage() {
             />
           </div>
 
-          <div className="rounded-3xl border border-line bg-surface p-5 shadow-card">
+          <div className="rounded-[10px] border border-line bg-surface p-5 shadow-card">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h3 className="font-display text-lg font-bold text-ink">{b.name}</h3>
@@ -100,7 +100,7 @@ export default function BranchesPage() {
                 <a href={`tel:${b.phone}`} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2.5 text-sm font-bold text-ink-soft transition-colors hover:border-brand hover:text-brand">
                   <Phone size={15} aria-hidden="true" /> اتصال
                 </a>
-                <a href={directions} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-trust px-4 py-2.5 text-sm font-bold text-white shadow-card transition-colors hover:bg-trust-800">
+                <a href={directions} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-black px-4 py-2.5 text-sm font-bold text-white shadow-card transition-colors hover:bg-neutral-800">
                   <Navigation size={15} aria-hidden="true" /> اتجاهات
                 </a>
               </div>
@@ -111,7 +111,7 @@ export default function BranchesPage() {
             href="https://www.google.com/maps/search/pharmacy"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-line py-3 text-sm font-bold text-ink-mute transition-colors hover:border-brand hover:text-brand"
+            className="flex items-center justify-center gap-2 rounded-[10px] border border-dashed border-line py-3 text-sm font-bold text-ink-mute transition-colors hover:border-brand hover:text-brand"
           >
             <Search size={15} aria-hidden="true" /> ابحث عن أقرب فرع ليك
           </a>

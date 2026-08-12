@@ -70,7 +70,7 @@ export default function NewsletterPopup() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 20 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-line bg-surface shadow-cardHover"
+            className="relative w-full max-w-md overflow-hidden rounded-[10px] border border-line bg-surface shadow-soft"
           >
             <button
               onClick={dismiss}
@@ -81,15 +81,15 @@ export default function NewsletterPopup() {
             </button>
 
             {/* header */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-brand-600 via-brand-700 to-emerald-800 p-7 text-center text-white">
+            <div className="relative overflow-hidden bg-black p-7 text-center text-white">
               <div aria-hidden="true" className="pointer-events-none absolute inset-0">
                 <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
                 <div className="absolute -bottom-12 left-1/4 h-40 w-40 rounded-full bg-black/10 blur-3xl" />
               </div>
-              <span className="relative z-10 mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/30">
+              <span className="relative z-10 mx-auto grid h-14 w-14 place-items-center rounded-[10px] bg-white/15 ring-1 ring-white/30">
                 <BadgePercent size={28} aria-hidden="true" />
               </span>
-              <h2 className="relative z-10 mt-3 font-display text-2xl font-black">خصم ١٠٪ على أول طلب</h2>
+              <h2 className="relative z-10 mt-3 font-display text-2xl font-semibold">خصم ١٠٪ على أول طلب</h2>
               <p className="relative z-10 mt-1 text-sm text-white/85">
                 اشترك في نشرتنا وخُد العروض والكوبونات أول بأول.
               </p>
@@ -107,12 +107,12 @@ export default function NewsletterPopup() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="اكتب بريدك الإلكتروني"
                       aria-label="البريد الإلكتروني"
-                      className="w-full rounded-xl border border-line bg-surface py-3 pe-3 ps-9 text-sm text-ink outline-none transition-colors placeholder:text-ink-mute focus:border-brand focus:ring-2 focus:ring-brand-100 dark:focus:ring-brand-500/20"
+                      className="w-full rounded-xl border border-line bg-surface py-3 pe-3 ps-9 text-sm text-ink outline-none transition-colors placeholder:text-ink-mute focus:border-brand focus:ring-2 focus:ring-brand-100 "
                     />
                   </div>
                   <button
                     type="submit"
-                    className="min-h-[48px] w-full cursor-pointer rounded-full bg-gradient-to-l from-brand-500 to-brand-700 text-sm font-bold text-white shadow-card transition-all duration-200 hover:shadow-cardHover hover:brightness-105"
+                    className="min-h-[48px] w-full cursor-pointer rounded-full bg-black text-sm font-bold text-white transition-opacity duration-200 hover:opacity-90"
                   >
                     فعّل الخصم
                   </button>
@@ -126,20 +126,20 @@ export default function NewsletterPopup() {
                 </form>
               ) : (
                 <div className="text-center">
-                  <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand dark:bg-slate-800">
+                  <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand ">
                     <Sparkles size={24} aria-hidden="true" />
                   </div>
                   <p className="text-sm text-ink-soft">تمام! استخدم الكود ده عند الدفع:</p>
                   <button
                     onClick={copy}
-                    className="mx-auto mt-3 flex items-center gap-2 rounded-xl border-2 border-dashed border-brand bg-brand-50 px-5 py-3 font-display text-lg font-black tracking-widest text-brand-700 transition-colors hover:bg-brand-100 dark:bg-slate-800 dark:text-brand-300"
+                    className="mx-auto mt-3 flex items-center gap-2 rounded-xl border-2 border-dashed border-brand bg-brand-50 px-5 py-3 font-display text-lg font-semibold tracking-widest text-brand-700 transition-colors hover:bg-brand-100  "
                   >
                     {CODE}
                     {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
                   </button>
                   <button
                     onClick={dismiss}
-                    className="mt-4 w-full cursor-pointer rounded-full bg-trust py-3 text-sm font-bold text-white transition-colors hover:bg-trust-800"
+                    className="mt-4 w-full cursor-pointer rounded-full bg-black py-3 text-sm font-bold text-white transition-colors hover:bg-neutral-800"
                   >
                     ابدأ التسوّق
                   </button>

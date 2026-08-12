@@ -1,80 +1,62 @@
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
-
 import HeroBannerSlider from '@/components/HeroBannerSlider';
-import CircleCategories from '@/components/CircleCategories';
-import PromoBanners from '@/components/PromoBanners';
-import PrescriptionCTA from '@/components/PrescriptionCTA';
-import FlashDeal from '@/components/FlashDeal';
+import CategoryTiles from '@/components/CategoryTiles';
+import ExclusiveOffers from '@/components/ExclusiveOffers';
+import BrandStrip from '@/components/BrandStrip';
+import BrandTabs from '@/components/BrandTabs';
 import CollectionRow from '@/components/CollectionRow';
-import ProductMarquee from '@/components/ProductMarquee';
-import Reveal from '@/components/Reveal';
-import { COLLECTIONS, getProductsByCollection, PRODUCTS } from '@/lib/data';
+import SunscreenTabs from '@/components/SunscreenTabs';
+import HairEssentials from '@/components/HairEssentials';
+import MeetTheTeam from '@/components/MeetTheTeam';
+import MomAndBaby from '@/components/MomAndBaby';
+import PrescriptionCTA from '@/components/PrescriptionCTA';
+import { getProductsByCollection } from '@/lib/data';
 
+/**
+ * Section order mirrors the live nourpharmacies.com homepage one-for-one — see
+ * DESIGN_BRIEF.md §2 for the mapping back to each Shopify section.
+ */
 export default function HomePage() {
-  const fresh = PRODUCTS.slice(-12).reverse();
-  // A trimmed set of featured collections (full list stays reachable via the
-  // category circles + menu) to keep the home page focused, not endless.
-  const featuredCollections = COLLECTIONS.slice(0, 6);
-
   return (
     <>
       <HeroBannerSlider />
+      <CategoryTiles />
+      <ExclusiveOffers />
+      <BrandStrip />
+      <BrandTabs />
 
-      <CircleCategories />
+      <CollectionRow products={getProductsByCollection('trending')} />
 
-      <Reveal>
-        <PromoBanners />
-      </Reveal>
+      <CollectionRow
+        title="المرطبات"
+        href="/collections/moisturizers"
+        products={getProductsByCollection('moisturizers')}
+      />
 
-      <Reveal>
-        <FlashDeal />
-      </Reveal>
+      <SunscreenTabs />
 
-      {featuredCollections.slice(0, 4).map((collection) => (
-        <Reveal key={collection.handle}>
-          <CollectionRow
-            collection={collection}
-            products={getProductsByCollection(collection.handle)}
-          />
-        </Reveal>
-      ))}
+      <CollectionRow
+        title="الحماية من الشمس"
+        href="/collections/sun-care"
+        products={getProductsByCollection('sun-care')}
+      />
 
-      <Reveal>
-        <PrescriptionCTA />
-      </Reveal>
+      <HairEssentials />
 
-      <Reveal>
-        <ProductMarquee
-          products={fresh}
-          eyebrow="جديد"
-          heading="وصل حديثًا"
-          subheading="أحدث المنتجات في صيدلية ديمو"
-          speed="slow"
-          reverse
-        />
-      </Reveal>
+      <CollectionRow
+        title="فيتامينات الشعر"
+        href="/collections/hair-vitamins"
+        products={getProductsByCollection('hair-vitamins')}
+      />
 
-      {featuredCollections.slice(4, 6).map((collection) => (
-        <Reveal key={collection.handle}>
-          <CollectionRow
-            collection={collection}
-            products={getProductsByCollection(collection.handle)}
-          />
-        </Reveal>
-      ))}
+      <CollectionRow
+        title="علاجات الشعر"
+        href="/collections/hair-treatment"
+        products={getProductsByCollection('hair-treatment')}
+      />
 
-      <Reveal>
-        <section className="mx-auto max-w-7xl px-4 pb-4 pt-2 text-center">
-          <Link
-            href="/search"
-            className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface px-7 py-3.5 text-sm font-bold text-ink-soft shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:text-brand"
-          >
-            تصفّح كل الأقسام والمنتجات
-            <ArrowLeft size={16} aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-x-0.5" />
-          </Link>
-        </section>
-      </Reveal>
+      <MeetTheTeam />
+      <MomAndBaby />
+      <PrescriptionCTA />
     </>
   );
 }

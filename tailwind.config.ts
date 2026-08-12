@@ -1,7 +1,6 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
-  darkMode: 'class',
   content: [
     './app/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
@@ -11,46 +10,47 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Pharmacy green — primary brand
+        // Brand red — primary brand (#C4301C from the live theme)
         brand: {
-          DEFAULT: '#15803D',
-          50: '#F0FDF4',
-          100: '#DCFCE7',
-          200: '#BBF7D0',
-          300: '#86EFAC',
-          400: '#4ADE80',
-          500: '#22C55E',
-          600: '#16A34A',
-          700: '#15803D',
-          800: '#166534',
-          900: '#14532D',
-          950: '#052E16',
+          DEFAULT: '#C4301C',
+          50: '#FCF2F0',
+          100: '#F9E0DC',
+          200: '#F5C6BF',
+          300: '#E99589',
+          400: '#DE6958',
+          500: '#D14A35',
+          600: '#C4301C',
+          700: '#A52716',
+          800: '#861F12',
+          900: '#67180E',
+          950: '#3D0D06',
         },
-        // Trust blue — primary CTA / links
+        // Buttons / links — the live theme uses black fills on white
         trust: {
-          DEFAULT: '#0369A1',
-          50: '#F0F9FF',
-          100: '#E0F2FE',
-          200: '#BAE6FD',
-          300: '#7DD3FC',
-          400: '#38BDF8',
-          500: '#0EA5E9',
-          600: '#0284C7',
-          700: '#0369A1',
-          800: '#075985',
-          900: '#0C4A6E',
+          DEFAULT: '#000000',
+          50: '#FAFAFA',
+          100: '#F0F0F0',
+          200: '#E5E5E5',
+          300: '#CFCFCF',
+          400: '#999999',
+          500: '#666666',
+          600: '#262626',
+          700: '#1A1A1A',
+          800: '#0D0D0D',
+          900: '#000000',
         },
-        // Accent — sale / discount
+        // Accent — sale / discount (same brand red family)
         accent: {
-          DEFAULT: '#DC2626',
-          50: '#FEF2F2',
-          100: '#FEE2E2',
-          500: '#EF4444',
-          600: '#DC2626',
-          700: '#B91C1C',
+          DEFAULT: '#C4301C',
+          50: '#FCF2F0',
+          100: '#F9E0DC',
+          500: '#D14A35',
+          600: '#C4301C',
+          700: '#A52716',
         },
-        // Theme-aware tokens (driven by CSS variables; light values match the
-        // original palette so light mode is pixel-identical, dark mode flips them).
+        // Free-shipping progress bar green
+        progress: '#0D8756',
+        // Theme-aware tokens (driven by CSS variables in globals.css).
         ink: {
           DEFAULT: 'rgb(var(--ink) / <alpha-value>)',
           soft: 'rgb(var(--ink-soft) / <alpha-value>)',
@@ -65,15 +65,18 @@ const config: Config = {
         line: 'rgb(var(--line) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        // Poppins first so Latin text/numerals inside Arabic copy render in
+        // Poppins; Arabic falls back to IBM Plex Sans Arabic.
+        sans: ['var(--font-display)', 'var(--font-body)', 'system-ui', 'sans-serif'],
         display: ['var(--font-display)', 'var(--font-body)', 'sans-serif'],
       },
       boxShadow: {
-        // Softer, larger, lower-opacity shadows for a modern "floating" feel.
-        card: '0 1px 2px 0 rgb(16 24 40 / 0.04), 0 12px 28px -14px rgb(16 24 40 / 0.14)',
-        cardHover: '0 2px 4px 0 rgb(16 24 40 / 0.05), 0 24px 48px -20px rgb(16 24 40 / 0.22)',
-        soft: '0 8px 30px -12px rgb(16 24 40 / 0.16)',
-        focus: '0 0 0 3px rgb(3 105 161 / 0.35)',
+        // Live theme is flat + bordered: no drop shadow at rest, a 1px border
+        // does the work; hover gets only a very subtle lift.
+        card: 'none',
+        cardHover: '0 4px 16px -6px rgb(0 0 0 / 0.08)',
+        soft: '0 8px 30px -12px rgb(0 0 0 / 0.12)',
+        focus: '0 0 0 3px rgb(196 48 28 / 0.35)',
       },
       borderRadius: {
         '4xl': '2rem',
@@ -85,17 +88,12 @@ const config: Config = {
         DEFAULT: '200ms',
       },
       keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
         skeleton: {
           '0%, 100%': { opacity: '0.5' },
           '50%': { opacity: '1' },
         },
       },
       animation: {
-        marquee: 'marquee 30s linear infinite',
         skeleton: 'skeleton 1.4s ease-in-out infinite',
       },
     },

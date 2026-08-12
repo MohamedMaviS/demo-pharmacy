@@ -11,9 +11,15 @@ next-env.d.ts
 
 .vercel
 
+# regenerable catalog dump (see scripts/README.md)
+scripts/.cache
+
 # archives & backups
 *.zip
 *.rar
 *.7z
 *.tar
 *.tar.gz
+
+# TypeScript incremental build info
+tsconfig.tsbuildinfo

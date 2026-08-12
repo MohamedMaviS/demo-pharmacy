@@ -36,7 +36,7 @@ export default function TopProgress() {
       aria-hidden="true"
     >
       <div
-        className="h-full rounded-l-full bg-gradient-to-l from-brand-400 via-brand to-trust shadow-[0_0_10px_rgba(21,128,61,0.6)] transition-all duration-300 ease-out"
+        className="h-full rounded-l-full bg-black transition-all duration-300 ease-out"
         style={{ width, opacity }}
       />
     </div>

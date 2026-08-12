@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PRODUCTS, SITE, getProductByHandle, getRelatedProducts } from '@/lib/data';
-import { getProductMeta } from '@/lib/productMeta';
 import { formatPrice } from '@/lib/utils';
 import ProductDetail from './ProductDetail';
 
@@ -31,7 +30,6 @@ export default function ProductPage({ params }: { params: { handle: string } }) 
   const product = getProductByHandle(params.handle);
   if (!product) notFound();
   const related = getRelatedProducts(product, 5);
-  const meta = getProductMeta(product.handle);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -39,11 +37,6 @@ export default function ProductPage({ params }: { params: { handle: string } }) 
     name: product.title,
     image: [product.image],
     brand: { '@type': 'Brand', name: product.brand },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: meta.rating,
-      reviewCount: meta.reviews,
-    },
     offers: {
       '@type': 'Offer',
       priceCurrency: 'EGP',

@@ -10,7 +10,6 @@ import {
   Tag,
   FileText,
   Sparkles,
-  HeartPulse,
   Clock,
   ArrowLeft,
 } from 'lucide-react';
@@ -19,23 +18,22 @@ import { useEffect, useRef, useState } from 'react';
 
 type Notif = {
   Icon: LucideIcon;
-  tile: string; // gradient tokens
+  tile: string; // flat background token
   title: string;
   msg: string;
   href?: string;
   cta?: string;
 };
 
-// Calm pharmacy palette: brand green / trust blue, red only for offers.
+// Flat palette: brand red for offers, black for everything else.
 const NOTIFS: Notif[] = [
-  { Icon: Percent, tile: 'from-accent-500 to-accent-700', title: 'خصومات تصل ٦٧٪', msg: 'وفّر على مستحضرات العناية والأم والطفل', href: '/collections/mom-baby', cta: 'اكتشف العروض' },
-  { Icon: Truck, tile: 'from-brand-500 to-brand-700', title: 'شحن مجاني', msg: 'لكل الطلبات فوق ٥٠٠ ج ولكل المحافظات' },
-  { Icon: ShieldCheck, tile: 'from-trust-500 to-trust-700', title: 'منتجات أصلية ١٠٠٪', msg: 'من موزّعين معتمدين وبضمان الجودة' },
-  { Icon: Tag, tile: 'from-accent-500 to-accent-700', title: 'كود خصم DEMO10', msg: 'استخدمه عند الدفع واحصل على خصم فوري', href: '/cart', cta: 'استخدم الكود' },
-  { Icon: FileText, tile: 'from-brand-500 to-brand-700', title: 'عندك روشتة؟', msg: 'ارفعها وصيدلي معتمد هيراجعها ويوصّلك دواك', href: '/prescription', cta: 'ارفع روشتتك' },
-  { Icon: Sparkles, tile: 'from-trust-500 to-trust-700', title: 'وصل حديثًا', msg: 'تشكيلة جديدة من الفيتامينات والعناية', href: '/collections/vitamins', cta: 'تسوّق الجديد' },
-  { Icon: HeartPulse, tile: 'from-brand-500 to-brand-700', title: 'اسأل الصيدلي', msg: 'استشارة مجانية عن أدويتك ومنتجاتك', href: '/ask-pharmacist', cta: 'ابدأ الاستشارة' },
-  { Icon: Clock, tile: 'from-trust-500 to-trust-700', title: 'توصيل سريع', msg: 'طلبك يوصلك خلال ١ إلى ٣ أيام عمل' },
+  { Icon: Percent, tile: 'bg-brand', title: 'خصومات تصل ٦٧٪', msg: 'وفّر على مستحضرات العناية والأم والطفل', href: '/collections/mom-baby', cta: 'اكتشف العروض' },
+  { Icon: Truck, tile: 'bg-black', title: 'شحن مجاني', msg: 'لكل الطلبات فوق ٥٠٠ ج ولكل المحافظات' },
+  { Icon: ShieldCheck, tile: 'bg-black', title: 'منتجات أصلية ١٠٠٪', msg: 'من موزّعين معتمدين وبضمان الجودة' },
+  { Icon: Tag, tile: 'bg-brand', title: 'كود خصم DEMO10', msg: 'استخدمه عند الدفع واحصل على خصم فوري', href: '/cart', cta: 'استخدم الكود' },
+  { Icon: FileText, tile: 'bg-black', title: 'عندك روشتة؟', msg: 'ارفعها وصيدلي معتمد هيراجعها ويوصّلك دواك', href: '/prescription', cta: 'ارفع روشتتك' },
+  { Icon: Sparkles, tile: 'bg-black', title: 'وصل حديثًا', msg: 'تشكيلة جديدة من الفيتامينات والعناية', href: '/collections/vitamins', cta: 'تسوّق الجديد' },
+  { Icon: Clock, tile: 'bg-black', title: 'توصيل سريع', msg: 'طلبك يوصلك خلال ١ إلى ٣ أيام عمل' },
 ];
 
 /** Stop nudging after a few appearances — calm, not nagging. */
@@ -106,7 +104,7 @@ export default function NotificationToasts() {
             animate={reduce ? { opacity: 1 } : { opacity: 1, x: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, x: -120, scale: 0.92 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-auto relative overflow-hidden rounded-2xl border border-line bg-surface/95 p-3.5 shadow-cardHover backdrop-blur-md supports-[backdrop-filter]:bg-surface/85"
+            className="pointer-events-auto relative overflow-hidden rounded-[10px] border border-line bg-surface/95 p-3.5 shadow-soft backdrop-blur-md supports-[backdrop-filter]:bg-surface/85"
           >
             <button
               onClick={close}
@@ -117,7 +115,7 @@ export default function NotificationToasts() {
             </button>
 
             <div className="flex items-start gap-3 pe-4">
-              <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${current.tile} text-white shadow-soft`}>
+              <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-[10px] ${current.tile} text-white`}>
                 <current.Icon size={20} aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
@@ -146,7 +144,7 @@ export default function NotificationToasts() {
             <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-surface-sunken">
               <div
                 key={current.title}
-                className={`h-full origin-left bg-gradient-to-l from-brand-400 to-brand-600 ${reduce ? 'hidden' : ''}`}
+                className={`h-full origin-left bg-black ${reduce ? 'hidden' : ''}`}
                 style={{
                   animation: `barShrink ${SHOW_MS}ms linear forwards`,
                   animationPlayState: paused ? 'paused' : 'running',

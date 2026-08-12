@@ -64,9 +64,9 @@ export default function ProductInfoTabs({ product }: { product: Product }) {
               key={t.key}
               onClick={() => setTab(t.key)}
               className={cn(
-                '-mb-px flex cursor-pointer items-center gap-1.5 border-b-2 px-3.5 py-2.5 text-sm font-bold transition-colors duration-200',
+                '-mb-px flex cursor-pointer items-center gap-1.5 border-b-2 px-3.5 py-2.5 text-sm font-medium transition-colors duration-200',
                 active
-                  ? 'border-brand text-brand'
+                  ? 'border-black text-ink'
                   : 'border-transparent text-ink-mute hover:text-ink',
               )}
             >
@@ -85,10 +85,10 @@ export default function ProductInfoTabs({ product }: { product: Product }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="rounded-2xl border border-line bg-surface p-5 text-sm leading-relaxed text-ink-soft shadow-card"
+            className="rounded-[10px] border border-line bg-white p-5 text-sm leading-relaxed text-ink-soft"
           >
             {tab === 'warnings' && (
-              <div className="mb-3 flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
+              <div className="mb-3 flex items-center gap-2 rounded-[10px] bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700">
                 <AlertTriangle size={15} aria-hidden="true" /> اقرأ التحذيرات قبل الاستخدام
               </div>
             )}
@@ -97,8 +97,8 @@ export default function ProductInfoTabs({ product }: { product: Product }) {
         </AnimatePresence>
 
         {/* specs */}
-        <div className="rounded-2xl border border-line bg-surface p-5 shadow-card">
-          <h3 className="mb-3 font-display text-sm font-bold text-ink">المواصفات</h3>
+        <div className="rounded-[10px] border border-line bg-white p-5">
+          <h3 className="mb-3 text-sm font-semibold text-ink">المواصفات</h3>
           <dl className="space-y-2.5">
             {specs.map((s) => (
               <div key={s.k} className="flex items-center justify-between gap-3 text-sm">

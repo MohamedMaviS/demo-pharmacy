@@ -78,7 +78,7 @@ export default function CartDrawer() {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
               <div className="flex items-center gap-2">
-                <ShoppingBag size={20} className="text-brand" aria-hidden="true" />
+                <ShoppingBag size={20} className="text-ink" aria-hidden="true" />
                 <h2 className="font-display text-base font-bold text-ink">
                   سلة التسوق
                   <span className="mr-1 text-sm font-medium text-ink-mute">({count})</span>
@@ -99,7 +99,7 @@ export default function CartDrawer() {
               <>
                 {/* Free-shipping progress */}
                 <div className="border-b border-line bg-surface-soft/60 px-5 py-3">
-                  <div className="mb-2 flex items-center gap-2 text-xs font-medium text-brand-800">
+                  <div className="mb-2 flex items-center gap-2 text-xs font-medium text-ink">
                     <Truck size={15} aria-hidden="true" />
                     {freeShipping ? (
                       <span className="flex items-center gap-1">
@@ -121,7 +121,7 @@ export default function CartDrawer() {
                     aria-valuemax={100}
                   >
                     <div
-                      className="h-full rounded-full bg-brand transition-all duration-500 ease-out"
+                      className="h-full rounded-full bg-progress transition-all duration-500 ease-out"
                       style={{ width: `${progress}%` }}
                     />
                   </div>
@@ -145,7 +145,7 @@ export default function CartDrawer() {
                       clear();
                       toast.success('تم تفريغ السلة');
                     }}
-                    className="mt-3 cursor-pointer px-2 text-xs text-ink-mute underline transition-colors duration-200 hover:text-accent-600"
+                    className="mt-3 cursor-pointer px-2 text-xs text-ink-mute underline transition-colors duration-200 hover:text-brand"
                   >
                     تفريغ السلة
                   </button>
@@ -156,7 +156,7 @@ export default function CartDrawer() {
                   {/* Coupon */}
                   {coupon ? (
                     <div className="mb-3 flex items-center justify-between rounded-lg bg-surface-soft px-3 py-2">
-                      <span className="flex items-center gap-1.5 text-xs font-semibold text-brand-800">
+                      <span className="flex items-center gap-1.5 text-xs font-semibold text-ink">
                         <Tag size={13} aria-hidden="true" />
                         {coupon.code} · {coupon.label}
                       </span>
@@ -165,7 +165,7 @@ export default function CartDrawer() {
                           removeCoupon();
                           toast.success('تم إلغاء كود الخصم');
                         }}
-                        className="cursor-pointer text-xs text-ink-mute underline hover:text-accent-600"
+                        className="cursor-pointer text-xs text-ink-mute underline hover:text-brand"
                       >
                         إلغاء
                       </button>
@@ -192,7 +192,7 @@ export default function CartDrawer() {
                       />
                       <button
                         type="submit"
-                        className="shrink-0 cursor-pointer rounded-full border border-trust px-4 py-2 text-xs font-bold text-trust transition-colors duration-200 hover:bg-trust hover:text-white"
+                        className="shrink-0 cursor-pointer rounded-full bg-black px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-brand"
                       >
                         تطبيق
                       </button>
@@ -220,7 +220,7 @@ export default function CartDrawer() {
                   <Link
                     href="/checkout"
                     onClick={closeCart}
-                    className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-trust py-3 text-sm font-bold text-white transition-colors duration-200 hover:bg-trust-800"
+                    className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-black py-3 text-sm font-bold text-white transition-colors duration-200 hover:bg-neutral-800"
                   >
                     إتمام الطلب
                     <span className="font-bold">{formatPrice(total)}</span>
@@ -253,7 +253,7 @@ function EmptyState({ onClose }: { onClose: () => void }) {
       <p className="mt-1 text-sm text-ink-mute">ابدأ التسوّق وأضف منتجاتك المفضّلة.</p>
       <button
         onClick={onClose}
-        className="mt-6 min-h-[44px] cursor-pointer rounded-full bg-trust px-6 py-3 text-sm font-bold text-white transition-colors duration-200 hover:bg-trust-800"
+        className="mt-6 min-h-[44px] cursor-pointer rounded-full bg-black px-6 py-3 text-sm font-bold text-white transition-colors duration-200 hover:bg-neutral-800"
       >
         متابعة التسوّق
       </button>
@@ -331,7 +331,7 @@ function CartLineRow({
             </span>
             <button
               onClick={onRemove}
-              className="grid h-8 w-8 cursor-pointer place-items-center text-ink-mute transition-colors duration-200 hover:text-accent-600"
+              className="grid h-8 w-8 cursor-pointer place-items-center text-ink-mute transition-colors duration-200 hover:text-brand"
               aria-label={`حذف ${line.product.title}`}
             >
               <Trash2 size={15} aria-hidden="true" />

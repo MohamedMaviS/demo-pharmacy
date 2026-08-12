@@ -34,7 +34,7 @@ export default function WhatsAppFab() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.95 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="w-64 overflow-hidden rounded-2xl border border-line bg-surface shadow-cardHover"
+            className="w-64 overflow-hidden rounded-[10px] border border-line bg-surface shadow-soft"
           >
             <div className="flex items-center gap-2 bg-[#25D366] px-4 py-3 text-white">
               <WhatsAppIcon size={20} />
@@ -68,7 +68,7 @@ export default function WhatsAppFab() {
         transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.1 }}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.94 }}
-        className="relative grid h-14 w-14 cursor-pointer place-items-center rounded-full bg-[#25D366] text-white shadow-cardHover"
+        className="relative grid h-14 w-14 cursor-pointer place-items-center rounded-full bg-[#25D366] text-white shadow-soft"
       >
         {/* pulsing ripple rings */}
         {!open && (
@@ -97,7 +97,7 @@ export default function WhatsAppFab() {
 
         {/* notification dot */}
         {!open && (
-          <span className="absolute -right-0.5 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-accent-600 text-[10px] font-bold text-white ring-2 ring-[#25D366]">
+          <span className="absolute -right-0.5 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-brand text-[10px] font-bold text-white ring-2 ring-[#25D366]">
             1
           </span>
         )}

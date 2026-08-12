@@ -16,17 +16,17 @@ const POINTS = [
 export default function ShippingPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-trust-600 via-trust-700 to-blue-800 p-6 text-white shadow-cardHover sm:p-8">
+      <div className="relative overflow-hidden rounded-[10px] bg-black p-6 text-white sm:p-8">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
           <div className="absolute -bottom-16 left-1/4 h-48 w-48 rounded-full bg-black/10 blur-3xl" />
         </div>
         <div className="relative z-10 flex items-center gap-4">
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/30 backdrop-blur-sm">
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[10px] bg-white/15 ring-1 ring-white/30 backdrop-blur-sm">
             <Truck size={28} aria-hidden="true" />
           </span>
           <div>
-            <h1 className="font-display text-2xl font-black sm:text-3xl">سياسة الشحن والتوصيل</h1>
+            <h1 className="font-display text-2xl font-semibold sm:text-3xl">سياسة الشحن والتوصيل</h1>
             <p className="mt-1 text-sm text-white/85">كل تفاصيل توصيل طلبك لحد باب البيت. (نسخة ديمو للعرض)</p>
           </div>
         </div>
@@ -34,8 +34,8 @@ export default function ShippingPage() {
 
       <div className="mt-6 space-y-4">
         {POINTS.map((p) => (
-          <section key={p.title} className="flex gap-4 rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-6">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-trust-50 text-trust dark:bg-trust-500/15">
+          <section key={p.title} className="flex gap-4 rounded-[10px] border border-line bg-surface p-5 shadow-card sm:p-6">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] bg-neutral-100 text-ink ">
               <p.Icon size={20} aria-hidden="true" />
             </span>
             <div>

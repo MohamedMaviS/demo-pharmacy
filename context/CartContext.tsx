@@ -1,7 +1,9 @@
 'use client';
 
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
-import type { Product } from '@/lib/data';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { getProductByHandle, type Product } from '@/lib/data';
+
+const STORAGE_KEY = 'demo-pharmacy:cart';
 
 export type CartLine = {
   product: Product;
@@ -42,6 +44,48 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
+  // Must be state, not a ref: the writer below has to stay inert until the
+  // restore has actually been committed. With a ref it flips synchronously and
+  // the writer's own mount pass persists the still-empty `lines`, wiping the
+  // saved cart — which StrictMode's double-invoke then reads back as empty.
+  const [hydrated, setHydrated] = useState(false);
+
+  // Restore after mount rather than in a useState initializer: the server
+  // renders an empty cart, so reading storage during the first render would
+  // mismatch hydration.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        // Only handles and quantities are stored, never the product snapshot —
+        // prices come from the current catalog so a stale cart can't quote an
+        // old price back to the shopper.
+        const saved: { h: string; q: number }[] = JSON.parse(raw);
+        const restored = saved
+          .map(({ h, q }) => {
+            const product = getProductByHandle(h);
+            return product && q > 0 ? { product, qty: q } : null;
+          })
+          .filter((l): l is CartLine => l !== null);
+        if (restored.length) setLines(restored);
+      }
+    } catch {
+      // Corrupt or unavailable storage (private mode, quota) — start empty.
+    }
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(lines.map((l) => ({ h: l.product.handle, q: l.qty }))),
+      );
+    } catch {
+      // Storage full or blocked — the in-memory cart still works.
+    }
+  }, [lines, hydrated]);
 
   const openCart = useCallback(() => setIsOpen(true), []);
   const closeCart = useCallback(() => setIsOpen(false), []);
@@ -56,8 +100,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
       return [...prev, { product, qty }];
     });
-    // High-intent adds (product page, quick view) open the drawer. Browsing
-    // adds from cards use the fly-to-cart animation instead (less intrusive).
+    // High-intent adds (the product page) open the drawer; browsing adds from a
+    // card just bump the header count and fire a toast.
     if (openDrawer) setIsOpen(true);
   }, []);
 

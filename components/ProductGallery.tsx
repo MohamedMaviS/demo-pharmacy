@@ -9,10 +9,9 @@ import { BLUR_DATA_URL } from '@/lib/utils';
 type Props = {
   image: string;
   title: string;
-  badge?: React.ReactNode;
 };
 
-export default function ProductGallery({ image, title, badge }: Props) {
+export default function ProductGallery({ image, title }: Props) {
   const [imgError, setImgError] = useState(false);
   const [zooming, setZooming] = useState(false);
   const [origin, setOrigin] = useState('50% 50%');
@@ -52,7 +51,7 @@ export default function ProductGallery({ image, title, badge }: Props) {
         onMouseLeave={() => setZooming(false)}
         onMouseMove={onMove}
         onClick={() => setLightbox(true)}
-        className="group relative aspect-square cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-surface-sunken"
+        className="group relative aspect-square cursor-zoom-in overflow-hidden rounded-[10px] border border-line bg-surface-soft"
         role="button"
         tabIndex={0}
         aria-label={`تكبير صورة ${title}`}
@@ -79,8 +78,6 @@ export default function ProductGallery({ image, title, badge }: Props) {
             {title}
           </div>
         )}
-
-        {badge && <div className="pointer-events-none absolute right-4 top-4">{badge}</div>}
 
         {/* Hint + expand affordances */}
         <span className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-surface/90 px-2.5 py-1 text-[11px] font-medium text-ink-soft shadow-sm ring-1 ring-black/5 transition-opacity duration-200 group-hover:opacity-0">

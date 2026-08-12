@@ -1,19 +1,15 @@
 import type { Metadata, Viewport } from 'next';
-import { Rubik, IBM_Plex_Sans_Arabic } from 'next/font/google';
+import { Poppins, IBM_Plex_Sans_Arabic } from 'next/font/google';
 import { Toaster } from 'sonner';
 import './globals.css';
 import { SITE } from '@/lib/data';
 
 import Header from '@/components/Header';
 import AnnouncementBar from '@/components/AnnouncementBar';
-import CategoryStrip from '@/components/CategoryStrip';
 import Footer from '@/components/Footer';
 import SkipLink from '@/components/SkipLink';
 import MobileBottomNav from '@/components/MobileBottomNav';
 import CartDrawer from '@/components/CartDrawer';
-import QuickViewModal from '@/components/QuickViewModal';
-import ThemeScript from '@/components/ThemeScript';
-import BrandsMarquee from '@/components/BrandsMarquee';
 import WhatsAppFab from '@/components/WhatsAppFab';
 import BackToTop from '@/components/BackToTop';
 import NotificationToasts from '@/components/NotificationToasts';
@@ -21,11 +17,9 @@ import NewsletterPopup from '@/components/NewsletterPopup';
 import TopProgress from '@/components/TopProgress';
 import { Analytics } from '@vercel/analytics/react';
 import { CartProvider } from '@/context/CartContext';
-import { WishlistProvider } from '@/context/WishlistContext';
-import { QuickViewProvider } from '@/context/QuickViewContext';
-import { RecentlyViewedProvider } from '@/context/RecentlyViewedContext';
 
-// Modern Arabic-first pairing: IBM Plex Sans Arabic (body) + Rubik (display).
+// Arabic-first pairing: IBM Plex Sans Arabic (body/Arabic) + Poppins
+// (display + Latin/numerals inside Arabic copy).
 const bodyFont = IBM_Plex_Sans_Arabic({
   subsets: ['arabic', 'latin'],
   variable: '--font-body',
@@ -33,11 +27,11 @@ const bodyFont = IBM_Plex_Sans_Arabic({
   weight: ['300', '400', '500', '600', '700'],
 });
 
-const displayFont = Rubik({
-  subsets: ['arabic', 'latin'],
+const displayFont = Poppins({
+  subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
-  weight: ['500', '600', '700', '800', '900'],
+  weight: ['400', '500', '600', '700'],
 });
 
 export const metadata: Metadata = {
@@ -60,54 +54,39 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#15803D',
+  themeColor: '#C4301C',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="ar"
-      dir="rtl"
-      suppressHydrationWarning
-      className={`${bodyFont.variable} ${displayFont.variable}`}
-    >
+    <html lang="ar" dir="rtl" className={`${bodyFont.variable} ${displayFont.variable}`}>
       <body className="min-h-screen bg-page font-sans text-ink antialiased">
-        <ThemeScript />
         <TopProgress />
         <CartProvider>
-          <WishlistProvider>
-            <RecentlyViewedProvider>
-              <QuickViewProvider>
-                <SkipLink />
-                <AnnouncementBar />
-                <Header />
-                <CategoryStrip />
-                <main id="main" className="min-h-[60vh]">
-                  {children}
-                </main>
-                <BrandsMarquee />
-                <Footer />
-                <MobileBottomNav />
-                <CartDrawer />
-                <QuickViewModal />
-                <WhatsAppFab />
-                <BackToTop />
-                <NotificationToasts />
-                <NewsletterPopup />
-                <Analytics />
-                <Toaster
-                  position="bottom-center"
-                  dir="rtl"
-                  richColors
-                  toastOptions={{
-                    style: { fontFamily: 'var(--font-body)' },
-                  }}
-                />
-              </QuickViewProvider>
-            </RecentlyViewedProvider>
-          </WishlistProvider>
+          <SkipLink />
+          <AnnouncementBar />
+          <Header />
+          <main id="main" className="min-h-[60vh]">
+            {children}
+          </main>
+          <Footer />
+          <MobileBottomNav />
+          <CartDrawer />
+          <WhatsAppFab />
+          <BackToTop />
+          <NotificationToasts />
+          <NewsletterPopup />
+          <Analytics />
+          <Toaster
+            position="bottom-center"
+            dir="rtl"
+            richColors
+            toastOptions={{
+              style: { fontFamily: 'var(--font-body)' },
+            }}
+          />
         </CartProvider>
       </body>
     </html>

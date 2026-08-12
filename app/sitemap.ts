@@ -6,13 +6,26 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url.replace(/\/$/, '');
 
-  const staticRoutes = ['', '/search', '/cart', '/wishlist', '/account', '/pages/branchs', '/pages/careers'].map(
-    (path) => ({
-      url: `${base}${path}`,
-      changeFrequency: 'weekly' as const,
-      priority: path === '' ? 1 : 0.6,
-    }),
-  );
+  const staticRoutes = [
+    '',
+    '/search',
+    '/cart',
+    '/checkout',
+    '/account',
+    '/prescription',
+    '/faq',
+    '/pages/about',
+    '/pages/terms',
+    '/pages/branchs',
+    '/pages/careers',
+    '/pages/privacy',
+    '/pages/returns',
+    '/pages/shipping',
+  ].map((path) => ({
+    url: `${base}${path}`,
+    changeFrequency: 'weekly' as const,
+    priority: path === '' ? 1 : 0.6,
+  }));
 
   const collectionRoutes = COLLECTIONS.map((c) => ({
     url: `${base}/collections/${c.handle}`,

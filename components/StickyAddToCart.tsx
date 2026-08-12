@@ -30,7 +30,7 @@ export default function StickyAddToCart({ product }: { product: Product }) {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-x-3 bottom-[88px] z-30 flex items-center gap-3 rounded-2xl border border-line bg-surface/95 p-2 shadow-cardHover backdrop-blur supports-[backdrop-filter]:bg-surface/90 lg:hidden"
+          className="fixed inset-x-3 bottom-[88px] z-30 flex items-center gap-3 rounded-[10px] border border-line bg-white/95 p-2 shadow-soft backdrop-blur supports-[backdrop-filter]:bg-white/90 lg:hidden"
         >
           <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-surface-sunken">
             {!imgError ? (
@@ -47,7 +47,7 @@ export default function StickyAddToCart({ product }: { product: Product }) {
           <div className="min-w-0 flex-1">
             <div className="truncate text-xs font-medium text-ink-soft">{product.title}</div>
             <div className="flex items-baseline gap-1.5">
-              <span className={cn('text-sm font-bold', onSale ? 'text-accent-600' : 'text-ink')}>
+              <span className={cn('text-sm font-semibold', onSale ? 'text-brand' : 'text-ink')}>
                 {formatPrice(product.price)}
               </span>
               {onSale && product.compareAt && (
@@ -59,7 +59,7 @@ export default function StickyAddToCart({ product }: { product: Product }) {
           </div>
           <button
             onClick={() => add(product, 1, true)}
-            className="flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-trust px-5 text-sm font-bold text-white transition-colors duration-200 hover:bg-trust-800"
+            className="flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-black px-5 text-sm font-medium text-white transition-opacity duration-200 hover:opacity-90"
           >
             <ShoppingBag size={16} aria-hidden="true" />
             أضف

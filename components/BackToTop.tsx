@@ -25,7 +25,7 @@ export default function BackToTop() {
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="العودة للأعلى"
-          className="fixed bottom-[88px] left-4 z-40 grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-line bg-surface text-ink-soft shadow-cardHover backdrop-blur transition-colors duration-200 hover:border-brand hover:text-brand lg:bottom-6 lg:left-6"
+          className="fixed bottom-[88px] left-4 z-40 grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-line bg-surface text-ink-soft shadow-soft backdrop-blur transition-colors duration-200 hover:border-brand hover:text-brand lg:bottom-6 lg:left-6"
         >
           <ArrowUp size={20} aria-hidden="true" />
         </motion.button>

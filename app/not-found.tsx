@@ -8,15 +8,15 @@ export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-[62vh] max-w-xl flex-col items-center justify-center px-4 py-16 text-center">
       <div className="relative mb-2">
-        <div className="font-display text-[7.5rem] font-black leading-none text-brand/15">٤٠٤</div>
+        <div className="font-display text-[7.5rem] font-semibold leading-none text-brand/15">٤٠٤</div>
         <span className="absolute inset-0 grid place-items-center">
-          <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_14px_30px_-10px_rgb(34_197_94/0.6)]">
+          <span className="grid h-16 w-16 place-items-center rounded-[10px] bg-black text-white">
             <Plus size={32} strokeWidth={3} aria-hidden="true" />
           </span>
         </span>
       </div>
 
-      <h1 className="font-display text-2xl font-black text-ink sm:text-3xl">الصفحة دي مش موجودة</h1>
+      <h1 className="font-display text-2xl font-semibold text-ink sm:text-3xl">الصفحة دي مش موجودة</h1>
       <p className="mx-auto mt-2 max-w-sm text-sm text-ink-mute">
         يمكن الرابط اتغيّر أو المنتج خلص من المخزون. تعالى نرجّعك لمكان مفيد.
       </p>
@@ -24,7 +24,7 @@ export default function NotFound() {
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-full bg-trust px-6 py-3 text-sm font-bold text-white shadow-card transition-colors duration-200 hover:bg-trust-800"
+          className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-bold text-white shadow-card transition-colors duration-200 hover:bg-neutral-800"
         >
           <Home size={16} aria-hidden="true" /> الرئيسية
         </Link>

@@ -27,7 +27,7 @@ export default function CareersPage() {
         {ROLES.map((r) => (
           <li
             key={r.title}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4 shadow-card transition-shadow duration-200 hover:shadow-cardHover"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-line bg-surface p-4 transition-colors duration-200 hover:border-black"
           >
             <div>
               <h3 className="font-display text-base font-bold">{r.title}</h3>
@@ -35,7 +35,7 @@ export default function CareersPage() {
             </div>
             <button
               onClick={() => toast.info('ده ديمو للعرض فقط')}
-              className="min-h-[44px] cursor-pointer rounded-full bg-trust px-5 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-trust-800"
+              className="min-h-[44px] cursor-pointer rounded-full bg-black px-5 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-neutral-800"
             >
               تقديم
             </button>

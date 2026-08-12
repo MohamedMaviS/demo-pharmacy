@@ -2,16 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Grid3x3, Heart, ShoppingBag, User } from 'lucide-react';
+import { Home, Grid3x3, ShoppingBag, User } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import { useWishlist } from '@/context/WishlistContext';
 import { cn } from '@/lib/utils';
 
 type Item = {
   label: string;
   href?: string;
   Icon: typeof Home;
-  key?: 'cart' | 'wish';
+  key?: 'cart';
   action?: 'cart';
 };
 
@@ -19,14 +18,12 @@ const ITEMS: Item[] = [
   { label: 'الرئيسية', href: '/', Icon: Home },
   { label: 'الفئات', href: '/search', Icon: Grid3x3 },
   { label: 'السلة', Icon: ShoppingBag, key: 'cart', action: 'cart' },
-  { label: 'الأمنيات', href: '/wishlist', Icon: Heart, key: 'wish' },
   { label: 'حسابي', href: '/account', Icon: User },
 ];
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
   const { count: cartCount, openCart } = useCart();
-  const { count: wishCount } = useWishlist();
 
   return (
     <>
@@ -35,7 +32,7 @@ export default function MobileBottomNav() {
 
       <nav
         aria-label="تنقل سفلي"
-        className="fixed bottom-3 left-3 right-3 z-40 rounded-2xl border border-line bg-surface/95 px-2 py-2 shadow-cardHover backdrop-blur supports-[backdrop-filter]:bg-surface/85 lg:hidden"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-line bg-white px-2 py-2 lg:hidden"
       >
         <ul className="flex items-center justify-between">
           {ITEMS.map(({ label, href, Icon, key, action }) => {
@@ -44,7 +41,7 @@ export default function MobileBottomNav() {
                 ? pathname === '/'
                 : pathname?.startsWith(href)
               : false;
-            const badge = key === 'cart' ? cartCount : key === 'wish' ? wishCount : 0;
+            const badge = key === 'cart' ? cartCount : 0;
 
             const inner = (
               <>
@@ -53,7 +50,7 @@ export default function MobileBottomNav() {
                   {badge > 0 && (
                     <span
                       aria-hidden="true"
-                      className="absolute -top-2 -left-2 grid h-4 min-w-4 place-items-center rounded-full bg-accent-600 px-1 text-[9px] font-bold text-white"
+                      className="absolute -top-2 -left-2 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[9px] font-bold text-white"
                     >
                       {badge > 99 ? '99+' : badge}
                     </span>
@@ -64,10 +61,10 @@ export default function MobileBottomNav() {
             );
 
             const className = cn(
-              'relative flex min-h-[48px] w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 transition-all duration-200',
+              'relative flex min-h-[48px] w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 transition-colors duration-200',
               isActive
-                ? 'bg-surface-soft text-brand'
-                : 'text-ink-mute hover:bg-surface-sunken hover:text-brand',
+                ? 'text-ink'
+                : 'text-ink-mute hover:bg-surface-soft hover:text-ink',
             );
 
             return (

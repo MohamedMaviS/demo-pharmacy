@@ -3,29 +3,16 @@
 @tailwind utilities;
 
 :root {
-  /* Light theme — editorial, airy. Page is a soft off-white so white cards float. */
-  --page: 244 248 246;      /* soft cool off-white page background */
-  --ink: 16 38 28;          /* headings: deep pharmacy green-ink */
-  --ink-soft: 30 41 49;     /* body text */
-  --ink-mute: 90 104 114;   /* muted text */
-  --surface: 255 255 255;   /* cards / panels (pure white, pops on page) */
-  --surface-soft: 238 250 243; /* soft green tint surfaces */
-  --surface-sunken: 244 247 246; /* inputs / image wells */
-  --line: 232 237 234;      /* hairline borders */
-  --dot: 21 128 61 / 0.05;  /* dot grid */
-}
-
-.dark {
-  /* Dark theme — calm slate with the same brand accents. */
-  --page: 7 12 22;          /* near-black page */
-  --ink: 226 232 240;       /* slate-200 */
-  --ink-soft: 203 213 225;  /* slate-300 */
-  --ink-mute: 148 163 184;  /* slate-400 */
-  --surface: 17 24 39;      /* slate-900-ish card */
-  --surface-soft: 6 46 33;  /* dark green tint */
-  --surface-sunken: 30 41 59; /* slate-800 well */
-  --line: 39 51 71;         /* subtle dark border */
-  --dot: 148 163 184 / 0.05;
+  /* Live theme — pure white page, brand red, flat + bordered. */
+  --page: 255 255 255;      /* pure white page background */
+  --ink: 0 0 0;             /* headings: black */
+  --ink-soft: 0 0 0;        /* body text: black */
+  --ink-mute: 102 102 102;  /* #666 subtext */
+  --surface: 255 255 255;   /* cards / panels */
+  --surface-soft: 237 237 237;   /* #EDEDED soft grey panels */
+  --surface-sunken: 237 237 237; /* #EDEDED inputs / image wells */
+  --line: 229 229 229;      /* #E5E5E5 hairline borders */
+  --dot: 196 48 28 / 0.05;  /* dot grid */
 }
 
 html {
@@ -45,16 +32,22 @@ body {
   box-sizing: border-box;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-display), sans-serif;
+h1, h2 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
   letter-spacing: -0.02em;
-  font-weight: 800;
+  font-weight: 700;
+}
+
+h3, h4 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 
 /* Visible focus rings for keyboard navigation */
 @layer base {
   :focus-visible {
-    outline: 3px solid #0369A1;
+    outline: 3px solid #C4301C;
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -112,14 +105,59 @@ h1, h2, h3, h4 {
   }
 }
 
-/* ============= PRODUCT MARQUEE ============= */
-@keyframes marqueeX {
+/* ============= VERTICAL LETTER TICKER (Meet the team) ============= */
+@keyframes marqueeY {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    /* The letter list is duplicated, so half a loop is one full cycle. */
+    transform: translateY(-50%);
+  }
+}
+.marquee-y {
+  animation: marqueeY 22s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-y {
+    animation: none;
+  }
+}
+
+/* Shared auto-drift for the homepage rails (CollectionRow, CategoryTiles,
+   ExclusiveOffers, BrandStrip). Each rail renders its list twice inside a
+   `w-max` flex track of two identical halves; translating by exactly 50%
+   swaps the duplicate half onto the original, so the loop has no seam.
+   RTL: the track's duplicate half overflows to the inline-end (left), so the
+   loop runs 0 → +50% — items drift rightward with new content entering from
+   the left, the trailing edge in RTL reading order. The LTR sign (-50%)
+   would instead open a gap at the leading edge. */
+@keyframes marqueeXRtl {
   0% {
     transform: translateX(0);
   }
   100% {
     /* Translate by half because the list is duplicated */
-    transform: translateX(-50%);
+    transform: translateX(50%);
+  }
+}
+.marquee-x {
+  animation: marqueeXRtl var(--marquee-duration, 60s) linear infinite;
+  will-change: transform;
+}
+/* A shopper hovering or keyboard-navigating into a card stops the drift —
+   pure play-state, no re-render. `marquee-paused` is the JS-driven hold used
+   while the user drags/swipes or clicks the rail arrows. */
+.marquee-x:hover,
+.marquee-x:focus-within,
+.marquee-x.marquee-paused {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-x {
+    /* Animation off entirely; the rail stays a normal overflow-x scroller. */
+    animation: none;
+    will-change: auto;
   }
 }
 
@@ -131,11 +169,6 @@ h1, h2, h3, h4 {
   to {
     transform: scaleX(0);
   }
-}
-
-/* RTL adjustment for marquee (already moves visually right with translateX(-50%) in RTL) */
-[dir='rtl'] .marquee-track {
-  direction: ltr;
 }
 
 /* ============= TOUCH TARGETS ============= */
@@ -150,21 +183,6 @@ h1, h2, h3, h4 {
 
 /* ============= SELECTION ============= */
 ::selection {
-  background: #BBF7D0;
-  color: #14532D;
-}
-
-/* ============= UTILITY: section divider with soft gradient ============= */
-.section-fade-top {
-  position: relative;
-}
-.section-fade-top::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 0;
-  right: 0;
-  height: 32px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), white);
-  pointer-events: none;
+  background: #F5C6BF;
+  color: #67180E;
 }

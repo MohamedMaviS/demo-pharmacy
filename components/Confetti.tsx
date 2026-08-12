@@ -11,7 +11,9 @@ type Piece = {
   size: number;
 };
 
-const COLORS = ['#15803D', '#22C55E', '#0EA5E9', '#F59E0B', '#EF4444', '#A855F7'];
+// Built around the brand red with the theme's accent-scheme colours, so the
+// celebration reads as part of the palette rather than the old green identity.
+const COLORS = ['#C4301C', '#DE6958', '#1D349A', '#0D8756', '#F4F691', '#000000'];
 
 export default function Confetti({ count = 70 }: { count?: number }) {
   const [pieces, setPieces] = useState<Piece[]>([]);
